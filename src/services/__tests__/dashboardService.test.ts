@@ -175,7 +175,7 @@ describe("dashboardService", () => {
         description: "Descrição em português",
         status: "pending",
         totalQuestions: 10,
-        estimatedMinutes: 4,
+        estimatedMinutes: 5,
       });
     });
 

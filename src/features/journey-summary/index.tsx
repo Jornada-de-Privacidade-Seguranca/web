@@ -108,6 +108,10 @@ export function JourneySummaryView(props: JourneySummaryViewProps) {
                       )}
                     </div>
 
+                    {journey.description && (
+                      <p className="mt-3 text-sm text-muted-foreground">{journey.description}</p>
+                    )}
+
                     <div className="mt-6">
                       <JourneyStatsGrid journey={journey} labels={labels} />
                     </div>

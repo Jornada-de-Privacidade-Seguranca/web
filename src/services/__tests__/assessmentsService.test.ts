@@ -366,9 +366,9 @@ describe("assessmentsService", () => {
       ["in_progress", undefined],
       ["not_started", undefined],
     ]);
-    // 20 segundos por competência, arredondado para cima em minutos
-    expect(result.items[0]).toMatchObject({ competenciesCount: 22, estimatedMinutes: 8 });
-    expect(result.items[1]).toMatchObject({ competenciesCount: 3, estimatedMinutes: 1, domain: "joint" });
+    // 30 segundos por competência, arredondado para cima em minutos
+    expect(result.items[0]).toMatchObject({ competenciesCount: 22, estimatedMinutes: 11 });
+    expect(result.items[1]).toMatchObject({ competenciesCount: 3, estimatedMinutes: 2, domain: "joint" });
     // Sem competências, a quantidade e o tempo ficam ocultos
     expect(result.items[2]).toMatchObject({ competenciesCount: undefined, estimatedMinutes: undefined });
     // Em inglês, com o português quando falta a tradução
@@ -476,7 +476,7 @@ describe("assessmentsService", () => {
     const result = await getPendingAssessments({ userId: 2, perPage: 1 });
 
     expect(profileSpy).toHaveBeenCalledWith("1");
-    expect(result.items[0]).toMatchObject({ id: "10", competenciesCount: 30, estimatedMinutes: 10 });
+    expect(result.items[0]).toMatchObject({ id: "10", competenciesCount: 30, estimatedMinutes: 15 });
   });
 
   it("deve lançar erro quando a resposta HTTP for status de erro (ex: 500)", async () => {

@@ -54,8 +54,8 @@ describe("journeySummaryService", () => {
         title: "Encarregado pelo Tratamento de Dados Pessoais",
         competenciesCount: 3,
         areasCount: 2,
-        // 3 competências × 20 s = 60 s → 1 min
-        estimatedMinutes: 1,
+        // 3 competências × 30 s = 90 s → 2 min
+        estimatedMinutes: 2,
         domain: "privacy",
         status: "not_started",
       });
@@ -92,13 +92,13 @@ describe("journeySummaryService", () => {
   });
 
   describe("estimateJourneyMinutes", () => {
-    it("deve somar 20 s por competência, arredondando para cima, com mínimo de 1 min", () => {
-      // 39 × 20 s = 780 s = 13 min
-      expect(estimateJourneyMinutes(39)).toBe(13);
-      // 4 × 20 s = 80 s ≈ 1,3 min → 2 min
+    it("deve somar 30 s por competência, arredondando para cima", () => {
+      // 39 × 30 s = 1170 s ≈ 20 min
+      expect(estimateJourneyMinutes(39)).toBe(20);
+      // 4 × 30 s = 120 s = 2 min
       expect(estimateJourneyMinutes(4)).toBe(2);
-      // sem competências, o mínimo é 1 min
-      expect(estimateJourneyMinutes(0)).toBe(1);
+      // sem competências, a duração é zero
+      expect(estimateJourneyMinutes(0)).toBe(0);
     });
   });
 
@@ -129,6 +129,27 @@ describe("journeySummaryService", () => {
   });
 
   describe("getProfileSummary", () => {
+    it("exibe dados e duração do perfil antes de criar a jornada", async () => {
+      vi.spyOn(journeyProfileService, "getJourneyProfile").mockResolvedValueOnce({
+        id: 5,
+        name_pt: "Analista",
+        name_en: "Analyst",
+        description_pt: "Descrição",
+        description_en: "Description",
+        type: 2,
+        competencies_count: 5,
+        knowledge_areas_count: 2,
+        estimated_duration_seconds: 150,
+      });
+
+      await expect(getProfileSummary("5", "pt")).resolves.toMatchObject({
+        description: "Descrição",
+        estimatedMinutes: 3,
+        competenciesCount: 5,
+        areasCount: 2,
+      });
+    });
+
     it("deve trazer o domínio do perfil, usado no texto das instruções", async () => {
       vi.spyOn(journeyProfileService, "getJourneyProfile").mockResolvedValueOnce({
         id: 5,

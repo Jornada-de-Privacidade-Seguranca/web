@@ -25,6 +25,8 @@ export interface JourneyProfileApi {
   user_status?: JourneyProfileUserStatusApi | null;
   last_score?: number | null;
   competencies_count?: number | null;
+  knowledge_areas_count?: number | null;
+  estimated_duration_seconds?: number | null;
 }
 
 /** Situação do perfil para o usuário em GET /journey-profiles (`user_status`). */
