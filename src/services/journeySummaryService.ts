@@ -21,6 +21,7 @@ export interface JourneySummary {
   /** Id do perfil da jornada, usado para criar uma nova jornada ao iniciar/refazer */
   profileId: string | null;
   title: string;
+  description?: string | null;
   /** null quando o dado não está disponível (resumo de perfil) */
   estimatedMinutes: number | null;
   areasCount: number | null;
@@ -45,7 +46,7 @@ export class JourneySummaryRequestError extends Error {
 }
 
 /** Tempo médio estimado para responder cada competência. */
-const SECONDS_PER_ANSWER = 20;
+const SECONDS_PER_ANSWER = 30;
 
 /**
  * Duração estimada em minutos: uma resposta por competência, arredondada para
@@ -53,7 +54,7 @@ const SECONDS_PER_ANSWER = 20;
  */
 export function estimateJourneyMinutes(competenciesCount: number): number {
   const totalSeconds = competenciesCount * SECONDS_PER_ANSWER;
-  return Math.max(1, Math.ceil(totalSeconds / 60));
+  return Math.max(0, Math.ceil(totalSeconds / 60));
 }
 
 /** Respostas que indicam que a jornada já foi iniciada. */
@@ -90,6 +91,7 @@ export function mapJourneyToSummary(
     id: String(journey.id),
     profileId: profile?.id != null ? String(profile.id) : null,
     title: (locale === "en" ? profile?.name_en : profile?.name_pt) ?? "",
+    description: (locale === "en" ? profile?.description_en : profile?.description_pt) ?? null,
     estimatedMinutes: estimateJourneyMinutes(competencies.length),
     areasCount: areaIds.size,
     competenciesCount: competencies.length,
@@ -123,8 +125,7 @@ export async function getJourneySummary(
 
 /**
  * Resumo de um perfil de jornada, exibido antes de a jornada ser criada.
- * GET /journey-profiles não informa as competências do perfil, então duração,
- * áreas e competências ficam indisponíveis (null) até a jornada existir.
+ * O perfil informa as contagens antes da criação da jornada.
  */
 export async function getProfileSummary(
   profileId: string,
@@ -136,9 +137,14 @@ export async function getProfileSummary(
       id: null,
       profileId: String(profile.id),
       title: (locale === "en" ? profile.name_en : profile.name_pt) || profile.name_pt,
-      estimatedMinutes: null,
-      areasCount: null,
-      competenciesCount: null,
+      description: (locale === "en" ? profile.description_en : profile.description_pt) ?? null,
+      estimatedMinutes: profile.estimated_duration_seconds != null
+        ? Math.ceil(profile.estimated_duration_seconds / 60)
+        : profile.competencies_count != null
+          ? estimateJourneyMinutes(profile.competencies_count)
+          : null,
+      areasCount: profile.knowledge_areas_count ?? null,
+      competenciesCount: profile.competencies_count ?? null,
       domain: mapKnowledgeDomainId(profile.type),
       status: "not_started",
     };

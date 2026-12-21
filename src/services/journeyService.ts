@@ -25,6 +25,8 @@ export interface JourneyCompetencyApi {
 
 export interface JourneyProfileApi {
   id: number;
+  description_pt?: string | null;
+  description_en?: string | null;
   name_pt: string;
   name_en: string;
   knowledge_domain: JourneyKnowledgeDomainApi | null;
