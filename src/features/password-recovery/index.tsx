@@ -36,31 +36,36 @@ export function PasswordRecoveryView() {
             </Button>
           </div>
         ) : (
-          <form className="mt-6 space-y-4" onSubmit={vm.handleSubmit} noValidate>
-            <div className="space-y-1.5">
-              <label htmlFor="recovery-email" className="text-sm font-medium">{vm.labels.emailLabel}</label>
-              <Input id="recovery-email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} {...register("email")} />
-              {errors.email?.message && <p className="text-sm text-destructive">{errors.email.message}</p>}
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="recovery-code" className="text-sm font-medium">{vm.labels.recoveryCodeLabel}</label>
-              <Input id="recovery-code" autoComplete="off" maxLength={32} spellCheck={false} aria-invalid={Boolean(errors.recoveryCode)} {...register("recoveryCode")} />
-              {errors.recoveryCode?.message && <p className="text-sm text-destructive">{errors.recoveryCode.message}</p>}
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="recovery-password" className="text-sm font-medium">{vm.labels.passwordLabel}</label>
-              <Input id="recovery-password" type="password" autoComplete="new-password" aria-invalid={Boolean(errors.password)} {...register("password")} />
-              {errors.password?.message && <p className="text-sm text-destructive">{errors.password.message}</p>}
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="recovery-password-confirmation" className="text-sm font-medium">{vm.labels.passwordConfirmationLabel}</label>
-              <Input id="recovery-password-confirmation" type="password" autoComplete="new-password" aria-invalid={Boolean(errors.passwordConfirmation)} {...register("passwordConfirmation")} />
-              {errors.passwordConfirmation?.message && <p className="text-sm text-destructive">{errors.passwordConfirmation.message}</p>}
-            </div>
-            <Button type="submit" className="w-full" disabled={vm.isSubmitting || !formState.isValid}>
-              {vm.isSubmitting ? vm.labels.submitting : vm.labels.submit}
+          <>
+            <form className="mt-6 space-y-4" onSubmit={vm.handleSubmit} noValidate>
+              <div className="space-y-1.5">
+                <label htmlFor="recovery-email" className="text-sm font-medium">{vm.labels.emailLabel}</label>
+                <Input id="recovery-email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} {...register("email")} />
+                {errors.email?.message && <p className="text-sm text-destructive">{errors.email.message}</p>}
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="recovery-code" className="text-sm font-medium">{vm.labels.recoveryCodeLabel}</label>
+                <Input id="recovery-code" autoComplete="off" maxLength={32} spellCheck={false} aria-invalid={Boolean(errors.recoveryCode)} {...register("recoveryCode")} />
+                {errors.recoveryCode?.message && <p className="text-sm text-destructive">{errors.recoveryCode.message}</p>}
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="recovery-password" className="text-sm font-medium">{vm.labels.passwordLabel}</label>
+                <Input id="recovery-password" type="password" autoComplete="new-password" aria-invalid={Boolean(errors.password)} {...register("password")} />
+                {errors.password?.message && <p className="text-sm text-destructive">{errors.password.message}</p>}
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="recovery-password-confirmation" className="text-sm font-medium">{vm.labels.passwordConfirmationLabel}</label>
+                <Input id="recovery-password-confirmation" type="password" autoComplete="new-password" aria-invalid={Boolean(errors.passwordConfirmation)} {...register("passwordConfirmation")} />
+                {errors.passwordConfirmation?.message && <p className="text-sm text-destructive">{errors.passwordConfirmation.message}</p>}
+              </div>
+              <Button type="submit" className="w-full" disabled={vm.isSubmitting || !formState.isValid}>
+                {vm.isSubmitting ? vm.labels.submitting : vm.labels.submit}
+              </Button>
+            </form>
+            <Button asChild className="mt-4 w-full" variant="outline">
+              <Link href="/login">{vm.labels.backToLogin}</Link>
             </Button>
-          </form>
+          </>
         )}
       </section>
     </main>
