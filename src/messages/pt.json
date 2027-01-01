@@ -97,6 +97,7 @@
       "submit": "Entrar",
       "signUpPrefix": "Não tem uma conta?",
       "signUpLink": "Cadastre-se",
+      "forgotPassword": "Esqueceu a senha?",
       "privacyNotice": {
         "prefix": "Ao continuar você aceita nosso",
         "link": "termo de privacidade",
@@ -190,6 +191,29 @@
       "submitting": "Ativando...",
       "submitError": "Não foi possível ativar a conta. Tente novamente.",
       "tooManyAttempts": "Muitas tentativas. Aguarde um pouco e tente de novo."
+    }
+  },
+  "passwordRecovery": {
+    "title": "Recuperar senha",
+    "description": "Use um código de recuperação offline para redefinir sua senha. A resposta não informa se o e-mail está cadastrado.",
+    "emailLabel": "E-mail",
+    "recoveryCodeLabel": "Código de recuperação",
+    "passwordLabel": "Nova senha",
+    "passwordConfirmationLabel": "Confirme a nova senha",
+    "submit": "Redefinir senha",
+    "submitting": "Redefinindo…",
+    "successTitle": "Senha redefinida",
+    "successDescription": "Entre com sua nova senha. Os outros códigos e sessões foram invalidados.",
+    "backToLogin": "Voltar ao login",
+    "errorTitle": "Não foi possível recuperar a conta",
+    "genericError": "As informações de recuperação são inválidas. Confira o e-mail e o código.",
+    "validation": {
+      "emailRequired": "Informe o e-mail.",
+      "emailInvalid": "Informe um e-mail válido.",
+      "codeRequired": "Informe o código offline de 32 caracteres.",
+      "passwordRequired": "Informe a nova senha.",
+      "passwordLength": "A senha deve ter entre 8 e 100 caracteres.",
+      "passwordsDoNotMatch": "As senhas não coincidem."
     }
   },
   "sessionExpired": {
@@ -424,7 +448,22 @@
     "themeLight": "Claro",
     "themeDark": "Escuro",
     "themeHighContrast": "Alto contraste",
-    "themeHighContrastUnavailable": "Alto contraste estará disponível em uma atualização futura."
+    "themeHighContrastUnavailable": "Alto contraste estará disponível em uma atualização futura.",
+    "recoveryNoticeTitle": "Senha recuperada",
+    "recoveryNoticeDescription": "Gere e guarde um novo conjunto de códigos de recuperação offline.",
+    "recoveryCodes": {
+      "title": "Códigos de recuperação offline",
+      "description": "Gere códigos de uso único para recuperar sua conta se esquecer a senha. Os códigos aparecem uma vez; guarde-os offline.",
+      "currentPasswordLabel": "Confirme sua senha atual",
+      "generate": "Gerar códigos",
+      "generating": "Gerando códigos…",
+      "warning": "Gerar um novo conjunto invalida todos os códigos anteriores.",
+      "codesTitle": "Guarde estes dez códigos",
+      "copyAll": "Copiar códigos",
+      "copied": "Códigos copiados",
+      "copyFailed": "Não foi possível copiar. Selecione e copie os códigos manualmente.",
+      "issueFailed": "Não foi possível gerar os códigos."
+    }
   },
   "journeySummary": {
     "loadingTitle": "Carregando jornada...",

@@ -24,6 +24,7 @@ export interface AuthLabels {
   submit: string;
   signUpPrefix: string;
   signUpLink: string;
+  forgotPassword: string;
   /** Aviso do termo: texto antes do link, o link e o texto depois. */
   privacyNoticePrefix: string;
   privacyNoticeLink: string;
@@ -96,6 +97,7 @@ export interface AuthenticatedUser {
   profile: AuthenticatedUserProfile;
   permissions?: PermissionCode[];
   active_status: number;
+  password_recovery_notice?: boolean;
   organization?: string;
 }
 

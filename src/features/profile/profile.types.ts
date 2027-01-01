@@ -116,6 +116,8 @@ export interface ProfileLabels {
   themeDark: string;
   themeHighContrast: string;
   themeHighContrastUnavailable: string;
+  recoveryNoticeTitle: string;
+  recoveryNoticeDescription: string;
 }
 
 export interface ProfileLanguageOption {

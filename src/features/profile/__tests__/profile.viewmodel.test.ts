@@ -17,6 +17,10 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => `profile.${key}`,
 }));
 
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 vi.mock("@hooks/useLang", () => ({
   useLang: useLangMock,
 }));

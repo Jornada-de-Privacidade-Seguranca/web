@@ -10,6 +10,10 @@ vi.mock("@hooks/useLang", () => ({
   useLang: vi.fn(),
 }));
 
+vi.mock("@features/recovery-codes", () => ({
+  RecoveryCodesPanel: () => <section aria-label="Códigos de recuperação" />,
+}));
+
 vi.mock("@/components/layout/PageShell", () => ({
   PageShell: ({
     children,
@@ -79,6 +83,8 @@ const labels = {
   themeDark: "Escuro",
   themeHighContrast: "Alto contraste",
   themeHighContrastUnavailable: "Disponível futuramente.",
+  recoveryNoticeTitle: "Senha redefinida",
+  recoveryNoticeDescription: "Gere novos códigos de recuperação.",
 };
 
 function makeViewModel(

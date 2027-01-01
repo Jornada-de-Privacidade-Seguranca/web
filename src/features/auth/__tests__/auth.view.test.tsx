@@ -43,6 +43,7 @@ describe("AuthView Component", () => {
     privacyNoticeLink: "termo de privacidade",
     privacyNoticeSuffix: ".",
     privacyNoticeLinkAriaLabel: "Ler o termo de privacidade",
+    forgotPassword: "Esqueci minha senha",
   };
 
   function createMockVMReturn(
