@@ -4,6 +4,7 @@ import { Edit02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button, Input, Message, MetricsGrid } from "@/components/ui";
 import { PageShell } from "@/components/layout/PageShell";
+import { RecoveryCodesPanel } from "@features/recovery-codes";
 import { useProfileVM } from "./profile.viewmodel";
 
 export function ProfileView() {
@@ -296,6 +297,8 @@ export function ProfileView() {
                 />
               )}
             </section>
+
+            <RecoveryCodesPanel />
 
             <section
               aria-labelledby="profile-preferences-heading"

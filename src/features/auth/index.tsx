@@ -106,6 +106,17 @@ export function AuthView() {
               {labels.submit}
             </Button>
 
+            <p className="mt-4 text-center text-sm">
+              <Button
+                asChild
+                type="button"
+                variant="link"
+                className="h-auto px-0 text-sm font-medium text-primary hover:no-underline"
+              >
+                <Link href="/recuperar-senha">{labels.forgotPassword}</Link>
+              </Button>
+            </p>
+
             <p className="mt-6 text-center text-sm text-muted-foreground">
               <span>{labels.signUpPrefix} </span>
               <Button

@@ -97,6 +97,7 @@
       "submit": "Sign in",
       "signUpPrefix": "Don't have an account?",
       "signUpLink": "Sign up",
+      "forgotPassword": "Forgot password?",
       "privacyNotice": {
         "prefix": "By continuing you accept our",
         "link": "privacy terms",
@@ -190,6 +191,29 @@
       "submitting": "Activating...",
       "submitError": "We couldn't activate the account. Please try again.",
       "tooManyAttempts": "Too many attempts. Wait a moment and try again."
+    }
+  },
+  "passwordRecovery": {
+    "title": "Recover password",
+    "description": "Use an offline recovery code to reset your password. The response does not reveal whether the email is registered.",
+    "emailLabel": "Email",
+    "recoveryCodeLabel": "Recovery code",
+    "passwordLabel": "New password",
+    "passwordConfirmationLabel": "Confirm new password",
+    "submit": "Reset password",
+    "submitting": "Resetting…",
+    "successTitle": "Password reset",
+    "successDescription": "Sign in with your new password. All other codes and sessions were invalidated.",
+    "backToLogin": "Back to sign in",
+    "errorTitle": "Unable to recover account",
+    "genericError": "The recovery information is invalid. Check the email and code.",
+    "validation": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "codeRequired": "Enter the 32-character offline code.",
+      "passwordRequired": "Enter a new password.",
+      "passwordLength": "Password must be 8 to 100 characters.",
+      "passwordsDoNotMatch": "Passwords do not match."
     }
   },
   "sessionExpired": {
@@ -424,7 +448,22 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeHighContrast": "High contrast",
-    "themeHighContrastUnavailable": "High contrast will be available in a future update."
+    "themeHighContrastUnavailable": "High contrast will be available in a future update.",
+    "recoveryNoticeTitle": "Password recovered",
+    "recoveryNoticeDescription": "Generate and securely store a new set of offline recovery codes.",
+    "recoveryCodes": {
+      "title": "Offline recovery codes",
+      "description": "Generate one-time codes to recover your account if you forget your password. The codes are shown once; store them offline.",
+      "currentPasswordLabel": "Confirm your current password",
+      "generate": "Generate codes",
+      "generating": "Generating codes…",
+      "warning": "Generating a new set invalidates all previous codes.",
+      "codesTitle": "Store these ten codes",
+      "copyAll": "Copy codes",
+      "copied": "Codes copied",
+      "copyFailed": "Could not copy. Select and copy the codes manually.",
+      "issueFailed": "Could not generate the codes."
+    }
   },
   "journeySummary": {
     "loadingTitle": "Loading journey...",

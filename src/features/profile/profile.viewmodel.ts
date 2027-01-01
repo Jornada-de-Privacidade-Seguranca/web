@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
@@ -57,14 +58,23 @@ function isEditableField(field: string): field is ProfileEditableField {
 
 export function useProfileVM(): ProfileViewModelReturn {
   const t = useTranslations("profile");
+  const searchParams = useSearchParams();
+  const recoveryNotice = searchParams.get("recovery");
   const { locale, locales, changeLocale } = useLang();
   const { theme, setThemeMode } = useTheme();
   const user = useAuthStore((state) => state.user);
   const setAuth = useAuthStore((state) => state.setAuth);
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
-  const [serverMessage, setServerMessage] =
-    useState<ProfileServerMessage | null>(null);
+  const [serverMessage, setServerMessage] = useState<ProfileServerMessage | null>(
+    () => recoveryNotice === "password_changed"
+      ? {
+          title: t("recoveryNoticeTitle"),
+          description: t("recoveryNoticeDescription"),
+          variant: "success",
+        }
+      : null,
+  );
 
   const labels: ProfileLabels = {
     title: t("title"),
@@ -120,6 +130,8 @@ export function useProfileVM(): ProfileViewModelReturn {
     themeDark: t("themeDark"),
     themeHighContrast: t("themeHighContrast"),
     themeHighContrastUnavailable: t("themeHighContrastUnavailable"),
+    recoveryNoticeTitle: t("recoveryNoticeTitle"),
+    recoveryNoticeDescription: t("recoveryNoticeDescription"),
   };
 
   const userId = user?.id;

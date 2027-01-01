@@ -73,7 +73,11 @@ export function useAuthVM(): AuthViewModelReturn {
       // logout): o app volta a buscar tudo para o usuário que acabou de entrar
       queryClient.clear();
       setAuth(user);
-      router.push(redirectPath ?? DEFAULT_AUTHENTICATED_PATH);
+      router.push(
+        user.password_recovery_notice
+          ? "/perfil?recovery=password_changed"
+          : redirectPath ?? DEFAULT_AUTHENTICATED_PATH,
+      );
     } catch (err: unknown) {
       const description =
         err instanceof Error ? err.message : t("serverError.genericDescription");
@@ -125,6 +129,7 @@ export function useAuthVM(): AuthViewModelReturn {
       submit: t("submit"),
       signUpPrefix: t("signUpPrefix"),
       signUpLink: t("signUpLink"),
+      forgotPassword: t("forgotPassword"),
       privacyNoticePrefix: t("privacyNotice.prefix"),
       privacyNoticeLink: t("privacyNotice.link"),
       privacyNoticeSuffix: t("privacyNotice.suffix"),
